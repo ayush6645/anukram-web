@@ -1,0 +1,180 @@
+{
+ "answers": {
+  "topic": "SQL for a data job",
+  "level": "new",
+  "weeks": 2,
+  "minutes_per_day": 25,
+  "study_days": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "video_language": "en"
+ },
+ "plan": {
+  "title": "SQL for a data job",
+  "modules": [
+   {
+    "title": "Basic Table Retrieval",
+    "lessons": [
+     {
+      "title": "Introduction to relational databases",
+      "goal": "You can explain what a relational database and tables are."
+     },
+     {
+      "title": "Select basic columns",
+      "goal": "You can write a simple select query to get specific columns."
+     },
+     {
+      "title": "Filter rows with where",
+      "goal": "You can use the where clause to filter data based on conditions."
+     }
+    ]
+   },
+   {
+    "title": "Sorting and Grouping Data",
+    "lessons": [
+     {
+      "title": "Sort results with order by",
+      "goal": "You can sort query results in ascending and descending order."
+     },
+     {
+      "title": "Limit the output rows",
+      "goal": "You can restrict the number of rows returned by a query."
+     },
+     {
+      "title": "Aggregate data with count and sum",
+      "goal": "You can summarize data using count, sum, and average functions."
+     },
+     {
+      "title": "Group data with group by",
+      "goal": "You can group aggregate data by specific categorical columns."
+     }
+    ]
+   },
+   {
+    "title": "Combining Multiple Tables",
+    "lessons": [
+     {
+      "title": "Understand primary and foreign keys",
+      "goal": "You can identify keys that link different tables together."
+     },
+     {
+      "title": "Join tables with inner join",
+      "goal": "You can combine data from two tables using an inner join."
+     },
+     {
+      "title": "Use left and right joins",
+      "goal": "You can keep unmatched rows using left and right joins."
+     }
+    ]
+   },
+   {
+    "title": "Advanced Query Techniques",
+    "lessons": [
+     {
+      "title": "Write basic subqueries",
+      "goal": "You can nest queries to filter data using intermediate results."
+     },
+     {
+      "title": "Create conditional logic with case",
+      "goal": "You can create new categorical columns using case statements."
+     }
+    ]
+   }
+  ]
+ },
+ "lesson": "Select basic columns",
+ "videos": [
+  {
+   "youtube_id": "kbKty5ZVKMY",
+   "title": "Select basic columns, video 1",
+   "match": 100,
+   "summary": {
+    "paragraphs": [
+     "SQL queries are used for selecting data from databases to improve efficiency. Using tools like Navicat, you can write basic queries to get all data from tables such as player, or list specific fields and rename them using aliases. You can also filter rows using the WHERE clause with different operators, combine multiple conditions with AND or OR, and use the LIKE operator with wildcards for text values.",
+     "Additional operators like IN, BETWEEN, and IS NULL help refine data selection. Results can be sorted using ORDER BY in ascending or descending order. Finally, INNER JOIN combines tables together, GROUP BY aggregates data, and HAVING filters the grouped results based on numeric values."
+    ],
+    "points": [
+     {
+      "point": "SELECT queries retrieve specific fields and can use aliases to rename them.",
+      "at_second": 270
+     },
+     {
+      "point": "The WHERE clause is used with operators to select specific rows and reduce records.",
+      "at_second": 300
+     },
+     {
+      "point": "Wildcards like the percent sign and underscore are used with LIKE for text matching.",
+      "at_second": 420
+     },
+     {
+      "point": "ORDER BY sorts query results in ascending or descending order.",
+      "at_second": 480
+     }
+    ]
+   },
+   "answers": {
+    "Explain it with a simple example": {
+     "answer": "Adam shows a simple example of getting all data from the player table by writing SELECT * FROM player.",
+     "moments": [
+      210,
+      240
+     ]
+    },
+    "What are the most important points?": {
+     "answer": "The video demonstrates writing SELECT * FROM player to retrieve all data from the player table, and running it returns all rows.",
+     "moments": [
+      210,
+      240
+     ]
+    },
+    "What do people get wrong here?": {
+     "answer": null,
+     "moments": []
+    }
+   },
+   "quiz": [
+    {
+     "id": "244b93c1-dcb4-4b57-9463-1d89e1695704",
+     "question": "What is the main purpose of writing SQL queries in business intelligence?",
+     "choices": [
+      "To create and delete new databases",
+      "To design graphical user interfaces",
+      "To select, filter, and pre-aggregate data"
+     ],
+     "at_second": 60,
+     "right_choice": 2,
+     "why": "Queries are used for selecting specific data and improving efficiency through views rather than changing the database structure."
+    },
+    {
+     "id": "3d226bc8-a2d9-4c08-aead-8cc243fded93",
+     "question": "Which symbol is used to select all fields in a table?",
+     "choices": [
+      "A percent sign",
+      "An underscore",
+      "An asterisk"
+     ],
+     "at_second": 210,
+     "right_choice": 2,
+     "why": "Using an asterisk in the SELECT statement retrieves all available data fields from the table."
+    },
+    {
+     "id": "639e581d-58fe-4946-8b25-be41a510caef",
+     "question": "How can you find player names that start with a specific text using the LIKE operator?",
+     "choices": [
+      "By using brackets around the text",
+      "By using a percent character at the end",
+      "By using an underscore character"
+     ],
+     "at_second": 390,
+     "right_choice": 1,
+     "why": "The percent character acts as a wildcard to find text starting or ending with specific patterns."
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 // The footer of every public page. Change a link here and it changes on all of them.
 const FOOTER = [
-  ["Start", [["Make a plan", "create.html"], ["Sample plan", "sample.html"], ["Sign in", "sign-in.html"], ["Create an account", "sign-up.html"]]],
+  ["Start", [["Make a plan", "create.html"], ["Try the demo", "demo.html"], ["Sample plan", "sample.html"], ["Sign in", "sign-in.html"], ["Create an account", "sign-up.html"]]],
   ["Help", [["Common questions", "help.html"]]],
   ["About", [["About this project", "about.html"], ["Privacy", "privacy.html"], ["Terms", "privacy.html#terms"], ["Cookies", "privacy.html#cookies"], ["Code on GitHub", "https://github.com/ayush6645/anukram-web"]]],
 ];

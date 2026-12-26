@@ -7,7 +7,7 @@
 .hero{margin-top:-1px;background:var(--sign);color:var(--on-sign);padding:52px 32px 150px}.hero>div{max-width:1216px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px 56px;align-items:center}
 .hero h1{font-size:var(--hero);letter-spacing:var(--gap-big);line-height:1.02}.hero p{font-size:var(--lg);margin:16px 0 18px;color:var(--sign-soft)}
 .hero form{display:flex;gap:10px}.hero form label{flex:1}.hero input{width:100%;height:54px;font-size:var(--lg);border-color:transparent}.hero .btn{height:54px}
-.hero a{display:inline-block;margin-top:14px}
+.hero .btn.plain{margin-top:14px;color:var(--on-sign);border-color:var(--sign-soft)}
 main.l{margin-top:-118px;padding-top:0}.mapbox{padding:6px 20px 14px}.mapbox h2{padding:18px 8px 0;font-size:var(--lg)}
 .split{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:center;margin-top:84px}.split.flip{grid-template-columns:1.3fr 1fr}.split p{margin:12px 0 16px;max-width:46ch}
 .week{display:grid;grid-template-columns:repeat(4,1fr);border-radius:var(--r-big);overflow:hidden;gap:3px}.week div{padding:16px 14px 18px;min-height:142px;background:var(--t1);line-height:1.3}.week strong{display:block;font-size:var(--xxl);line-height:1.1;font-weight:var(--w-title);margin:2px 0 6px}.week .today{background:var(--here);color:var(--on-here);font-weight:var(--w-press)}
@@ -19,7 +19,7 @@ main.l{margin-top:-118px;padding-top:0}.mapbox{padding:6px 20px 14px}.mapbox h2{
 </style>
 </head><body data-page="">
 <section class="hero"><div><div><h1>Type a topic. Get a day-by-day route to learn it.</h1><p>anukram picks the lessons, finds a video for each day in your language, and quizzes you on what you watched.</p>
-<form action="create.html"><label><input name="topic" placeholder="What do you want to learn?" aria-label="What do you want to learn?"></label><button class="btn bright">Make my plan</button></form><a href="sample.html">Or open a sample plan, no account needed</a></div><div data-film="See what anukram is"></div></div></section>
+<form action="create.html"><label><input name="topic" placeholder="What do you want to learn?" aria-label="What do you want to learn?"></label><button class="btn bright">Make my plan</button></form><a class="btn plain" href="demo.html">Try the demo, no account needed</a></div><div data-film="See what anukram is"></div></div></section>
 <main class="l"><section class="sheet mapbox"><h2>Get job-ready with SQL, in 30 days</h2><svg class="map wide" role="group" aria-label="Sample plan"></svg><div class="phone" id="mini"></div></section>
 <section class="split"><div><h2>Every lesson has a date</h2><p>Tell us how many minutes you have. Your plan fits those days, and you always know what comes next.</p><a href="sample.html">See the sample plan</a></div><div class="week"></div></section>
 <section class="split flip"><div class="shot"><svg viewBox="60 20 840 380" id="art" aria-hidden="true"></svg><div><p><b>02:14</b>Both tables share the customer number.</p><p><b>06:40</b>Farhan has no orders, so an inner join leaves him out.</p></div></div>
