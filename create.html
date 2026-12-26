@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Create a plan | anukram</title><link rel="icon" href="media/favicon.svg"><link rel="apple-touch-icon" href="media/icon-180.png"><link rel="stylesheet" href="css/all.css"><script src="js/theme.js"></script>
+<script defer src="js/logo.js"></script><script defer src="js/api.js"></script><script defer src="js/shared.js"></script><script defer src="js/ui.js"></script><script defer src="js/fields.js"></script><script defer src="js/plan.js"></script><script defer src="js/wish.js"></script>
+<script type="module" src="js/pages/create.js"></script>
+<style>
+.big{font-size:var(--xl)!important;min-height:62px!important;padding:16px 16px 12px!important}.eg{margin:10px 0 28px;display:flex;gap:8px 16px;flex-wrap:wrap}.eg button{font:var(--w-press) var(--m) var(--font);background:none;border:0;padding:6px 0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.sum{background:var(--here);color:var(--on-here);border-radius:var(--r-big);padding:20px 22px 17px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}.sum p{font-size:var(--lg);flex:1 1 300px}.sum .btn{background:var(--on-here);border-color:var(--on-here);color:var(--here)}
+</style>
+</head><body data-page="Plans">
+<main class="mid"><h1 style="margin-bottom:24px">What do you want to learn?</h1><form><input class="big" style="width:100%" id="topic" name="topic" aria-label="Topic" maxlength="120" placeholder="For example, SQL for a data job" required>
+<div class="eg"><span class="soft" style="padding:6px 0">Popular topics:</span><button type="button">Excel for office work</button><button type="button">Spoken English for interviews</button><button type="button">Python basics</button></div>
+<fieldset><legend>Where are you now?</legend><div class="pick" data-g="level"></div></fieldset><fieldset><legend>How long do you want to take?</legend><div class="pick" data-g="weeks"></div></fieldset>
+<fieldset><legend>Time each day</legend><div class="pick" data-g="minutes"></div></fieldset><fieldset><legend>Study days</legend><div class="pick" data-g="days"></div></fieldset>
+<label class="field" style="max-width:260px"><span>Start on</span><input type="date" id="start" required></label>
+<label class="field" style="max-width:260px"><span>Video language</span><select></select><small>You can switch it for any lesson.</small></label>
+<div class="sum"><p role="status"></p><button class="btn">Make my plan</button></div></form></main>
+</body></html>

@@ -1,0 +1,16 @@
+/* Phone: floating menu, centred, no sharp corners. */
+.sign nav svg{display:none}
+@media(max-width:860px){
+ .sign{border-radius:0 0 22px 22px}
+ .app{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+ .app::after{content:"";position:fixed;inset:auto 0 0;height:112px;z-index:4;pointer-events:none;background:linear-gradient(transparent,var(--ground) 72%)}
+ .app .sign nav{inset:auto auto calc(14px + env(safe-area-inset-bottom)) 50%;translate:-50% 0;width:min(430px,calc(100% - 24px));margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;border-radius:30px;box-shadow:0 0 0 1px var(--sign-rule),0 16px 30px -10px #0009}
+ .app .sign nav a{display:grid;justify-items:center;gap:5px;padding:9px 0 6px;border:0;border-radius:24px;font-size:var(--xs);line-height:1}
+ .app .sign nav svg{display:block;width:23px;height:23px;stroke-width:2}
+ .app .sign nav a[aria-current]{background:var(--here);color:var(--on-here)}
+ .app .sign nav a:active{scale:.94}
+ .app .toasts{bottom:calc(100px + env(safe-area-inset-bottom))}
+ .stage{margin:12px 12px 0;border-radius:22px;overflow:hidden}
+ .app .toast{max-width:100%}
+ .hero{border-radius:0 0 26px 26px}.sign:has(+.hero){border-radius:0}
+}

@@ -1,0 +1,20 @@
+/* Marks that do not depend on colour, plus menus, sheets and questions. */
+:root{--i-warn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3 18 17H2zM10 8.5v3.5M10 14.6v.01'/%3E%3C/svg%3E");--i-info:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Cpath d='M10 9.5v4.5M10 6v.01'/%3E%3C/svg%3E");--i-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11 8.5 15.500 16 5'/%3E%3C/svg%3E")}
+.notice::before,.toast::before,.err:not(:empty)::before{content:"";flex:none;display:inline-block;width:21px;height:21px;margin-top:-3px;background:currentColor;mask:var(--i-info) center/contain no-repeat}
+.toast::before,.ok-text::before{mask-image:var(--i-tick)}.notice.bad::before,.err:not(:empty)::before{mask-image:var(--i-warn)}
+.err:not(:empty)::before{width:16px;height:16px;margin:0 6px -2px 0}.err:empty{display:none!important}
+.notice>:is(span,div):first-child{flex:1 1 240px}.ok-text{color:var(--ok)!important;font-weight:var(--w-press)}
+.check{display:flex;gap:10px;align-items:center;margin:0 0 16px;cursor:pointer;min-height:44px}.check input{width:21px;height:21px;margin:-3px 0 0}
+.back{display:inline-flex;gap:6px;align-items:center;margin-bottom:12px;font-weight:var(--w-press)}
+.finder{position:relative;flex:0 1 380px;display:block}.finder input{width:100%;padding-right:48px}.finder input::-webkit-search-cancel-button{display:none}
+.finder button{position:absolute;right:3px;top:3px;width:42px;height:42px;border:0;border-radius:10px;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}.finder button:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+mark{background:var(--here);color:var(--on-here);border-radius:4px;padding:2px 2px 0}
+details .del{border-top:1px solid var(--rule)!important;border-radius:0 0 10px 10px!important;margin-top:4px}
+.faq{border-top:1px solid var(--rule);position:static}.faq:last-of-type{border-bottom:1px solid var(--rule)}.faq summary{display:flex;justify-content:space-between;gap:16px;width:auto;height:auto;min-height:56px;padding:15px 4px 11px;font-weight:var(--w-press);font-size:var(--lg);line-height:1.3;border-radius:10px;cursor:pointer;list-style:none;place-items:initial;align-items:center}
+.faq summary::-webkit-details-marker{display:none}.faq summary:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}.faq summary svg{transform:rotate(-90deg);flex:none}.faq[open] summary svg{transform:rotate(90deg)}.faq p{padding:0 4px 18px;max-width:66ch}
+.sign nav .count{position:relative;display:inline-block}.sign nav .count::after{content:attr(data-n);position:absolute;left:calc(100% + 4px);top:-3px;min-width:19px;height:19px;border-radius:10px;background:var(--here);color:var(--on-here);font:var(--w-press) var(--xs)/21px var(--font);text-align:center}
+@media(max-width:860px){.sign nav .count{position:static}.app .sign nav a{position:relative}.sign nav .count::after{left:calc(50% + 7px);top:3px;box-shadow:0 0 0 2px var(--sign)}.app .sign nav a[aria-current] .count::after{display:none}
+ dialog{margin:auto auto calc(14px + env(safe-area-inset-bottom));width:calc(100vw - 24px);max-width:460px;border-radius:26px;padding:24px 22px}dialog .btn{flex:1 1 auto}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:rise .26s cubic-bezier(.2,.9,.3,1)}.faq summary svg{transition:transform .18s}}
+fieldset{min-width:0}
+@media(min-width:861px){.sign nav .count{margin-right:16px}}
