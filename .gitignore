@@ -1,1 +1,6 @@
 .env
+node_modules/
+# Made by Cloudflare tools
+.cloudflare/
+.wrangler/
+cloudflare/site/

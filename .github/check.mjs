@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-const files = readdirSync(".", { recursive: true }).map(String).filter((file) => !file.startsWith("."));
+const files = readdirSync(".", { recursive: true }).map(String).filter((file) => !file.startsWith(".") && !/^cloudflare.(node_modules|site|\.)/.test(file));
 const problems = [];
 
 for (const file of files.filter((name) => name.endsWith(".js"))) {
