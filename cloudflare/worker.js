@@ -1,23 +1,39 @@
 // Cloudflare sends our files by itself. This runs only for what it cannot do.
 const FILM = "/media/about.mp4";
+const PASSED_ON = ["Cookie", "Origin", "Content-Type"];
+const PASSED_BACK = ["Content-Type", "Set-Cookie"];
 
 export default {
-  async fetch(request, { ASSETS, FILM_SIZE }) {
+  async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    const file = (path) => ASSETS.fetch(new URL(path, request.url));
+    const file = (path) => env.ASSETS.fetch(new URL(path, request.url));
 
-    if (pathname.startsWith("/api/")) return closed();
-    if (pathname === FILM) return part(await file(FILM), FILM_SIZE, request.headers.get("Range"));
+    if (pathname.startsWith("/api/")) return ask(request, env);
+    if (pathname === FILM) return part(await file(FILM), env.FILM_SIZE, request.headers.get("Range"));
     if (pathname === "/") return file("/index.html");
     const page = await file("/not-found.html");
     return new Response(page.body, { status: 404, headers: page.headers });
   },
 };
 
-/** Until our services are online. */
-function closed() {
-  return Response.json({ detail: "Accounts are not open yet. Please try the demo until then." }, { status: 503 });
+/** Passes a request on to one of our services: /api/learning/plans becomes /plans of learning-service. */
+async function ask(request, { SERVICES, WEBSITE_KEY }) {
+  const { pathname, search } = new URL(request.url);
+  const [, name, path] = /^\/api\/(\w+)(\/.*)$/.exec(pathname) ?? [];
+  if (!Object.hasOwn(SERVICES, name)) return Response.json({ detail: "This does not exist." }, { status: 404 });
+
+  const headers = copy(request.headers, PASSED_ON);
+  headers.set("X-Website-Key", WEBSITE_KEY); // the services refuse everyone else
+  headers.set("X-Real-IP", request.headers.get("CF-Connecting-IP")); // from Cloudflare, never from the visitor
+  const answer = await fetch(SERVICES[name] + path + search, { method: request.method, headers, body: request.body, redirect: "manual" });
+
+  const back = copy(answer.headers, PASSED_BACK);
+  back.set("Cache-Control", "no-store");
+  back.set("X-Content-Type-Options", "nosniff");
+  return new Response(answer.body, { status: answer.status, headers: back });
 }
+
+const copy = (headers, names) => new Headers(names.filter((name) => headers.has(name)).map((name) => [name, headers.get(name)]));
 
 /** Only the bytes that the player asked for. Safari plays no film without this. */
 function part(film, size, range) {

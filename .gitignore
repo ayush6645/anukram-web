@@ -1,4 +1,5 @@
 .env
+.dev.vars*
 node_modules/
 # Made by Cloudflare tools
 .cloudflare/

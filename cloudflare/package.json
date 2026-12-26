@@ -2,7 +2,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node copy-site.js && cf dev",
+    "dev": "node copy-site.js && cf dev --mode here",
     "check": "node copy-site.js && cf deploy --dry-run",
     "deploy": "node copy-site.js && cf deploy"
   },
