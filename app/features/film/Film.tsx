@@ -1,5 +1,6 @@
 import { type KeyboardEvent, type MouseEvent, useRef, useState } from "react";
 import { Icon } from "~/components/common/Icon";
+import { Loader } from "~/components/common/Loader";
 import { remembered } from "~/utils/storage";
 import "./Film.css";
 import { FilmBar } from "./FilmBar";
@@ -106,13 +107,15 @@ export function Film({ label = "Play the video" }: Readonly<{ label?: string }>)
             ref={video}
             src="/media/about.mp4"
             poster="/media/about-poster.jpg"
-            preload="none"
+            preload="metadata" // its beginning is there before the click
             playsInline
             onClick={controls.play}
             onPlay={() => {
               look();
               wake();
             }}
+            onWaiting={look}
+            onPlaying={look}
             onPause={look}
             onEnded={look}
             onTimeUpdate={look}
@@ -120,6 +123,11 @@ export function Film({ label = "Play the video" }: Readonly<{ label?: string }>)
           >
             <track kind="captions" src="/media/about.vtt" srcLang="en" label="English" />
           </video>
+          {film.isWaiting && (
+            <div className="loading" role="status">
+              <Loader label="The video is loading" />
+            </div>
+          )}
           {isFresh ? (
             <FilmStart label={label} onStart={start} />
           ) : (

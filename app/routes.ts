@@ -3,10 +3,11 @@ import { createBrowserRouter, redirect, type RouteObject } from "react-router";
 import { TopLine } from "./components/common/PageLoading";
 import Root from "./root";
 import AppFrame from "./routes/AppFrame";
+import Landing from "./routes/Landing";
 import PageError from "./routes/PageError";
 import { PublicFrame, SignInFrame } from "./routes/PublicFrame";
 
-/** The code of a page is loaded when someone opens it. */
+/** The code of a page is loaded when someone opens it. Only the front page is there at once: most visitors begin with it. */
 const page = (path: string, load: () => Promise<{ default: ComponentType }>): RouteObject => ({
   path,
   lazy: async () => ({ Component: (await load()).default })
@@ -33,7 +34,7 @@ export const router = createBrowserRouter([
     children: [
       { path: "/demo", loader: openDemo },
       inside(PublicFrame, [
-        page("/", () => import("./routes/Landing")),
+        { path: "/", Component: Landing },
         page("/sample", () => import("./routes/SamplePlan")),
         page("/help", () => import("./routes/Help")),
         page("/about", () => import("./routes/About")),

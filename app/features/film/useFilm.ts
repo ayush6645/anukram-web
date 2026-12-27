@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { LENGTH } from "./filmWords";
 
-const AT_START = { time: 0, isPaused: true, hasEnded: false, loudness: 1 };
+const AT_START = { time: 0, isPaused: true, isWaiting: false, hasEnded: false, loudness: 1 };
 
 /** The video, what it is doing now, and what the buttons and keys can do with it. */
 export function useFilm() {
@@ -14,7 +14,13 @@ export function useFilm() {
     if (!element) return;
     action(element);
     const { currentTime, paused, ended, muted, volume } = element;
-    setFilm({ time: currentTime, isPaused: paused, hasEnded: ended, loudness: muted ? 0 : volume });
+    setFilm({
+      time: currentTime,
+      isPaused: paused,
+      isWaiting: !paused && !ended && element.readyState < element.HAVE_FUTURE_DATA,
+      hasEnded: ended,
+      loudness: muted ? 0 : volume
+    });
   }
 
   const seek = (time: number) =>

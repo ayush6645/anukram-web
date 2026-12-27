@@ -29,6 +29,27 @@ test("the film plays in its place, and only the zoom button makes it big", async
   await expect.poll(isBig).toBe(false);
 });
 
+test("the beginning of the film is there before the click", async ({ page }) => {
+  await page.goto("/");
+  const parts = () => page.locator("video").evaluate((el: HTMLVideoElement) => el.buffered.length);
+  await expect.poll(parts).toBeGreaterThan(0);
+});
+
+test("a film that is still on its way says so", async ({ page }) => {
+  let letItCome = () => {};
+  const hasCome = new Promise<void>((resolve) => (letItCome = resolve));
+  await page.route("/media/about.mp4", async (route) => {
+    await hasCome;
+    await route.continue();
+  });
+  await page.goto("/", { waitUntil: "commit" });
+  await page.getByRole("button", { name: /See what anukram is/ }).click();
+  const sign = page.getByRole("img", { name: "The video is loading" });
+  await expect(sign).toBeVisible();
+  letItCome();
+  await expect(sign).toBeHidden({ timeout: 15_000 });
+});
+
 test("the keys of the film work", async ({ page }) => {
   const { film, second } = await playFilm(page);
   await page.keyboard.press("k");

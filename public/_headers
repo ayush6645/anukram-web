@@ -9,3 +9,7 @@
 # These files get a new name when they change, so the browser may keep them.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The film and the icons keep their name, so the browser asks again after a day.
+/media/*
+  Cache-Control: public, max-age=86400

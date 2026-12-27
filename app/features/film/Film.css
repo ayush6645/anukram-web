@@ -87,6 +87,20 @@
     cursor: pointer;
   }
 
+  /* It appears only when the film needs more than a moment */
+  .loading {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+    padding: 16px 28px;
+    border-radius: 99px;
+    background: #000c;
+    pointer-events: none;
+    animation: appear 0.2s 0.4s backwards;
+  }
+
   /* What is said now */
   .line {
     margin: 0;
@@ -126,5 +140,11 @@
     .line {
       translate: 0 78px;
     }
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }
