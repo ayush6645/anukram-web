@@ -1,0 +1,102 @@
+.front-page {
+  margin-top: -118px;
+  padding-top: 0;
+  padding-bottom: 0;
+
+  .sample {
+    padding: 6px 20px 14px;
+
+    h2 {
+      padding: 18px 8px 0;
+      font-size: var(--lg);
+    }
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 56px;
+    align-items: center;
+    margin-top: 84px;
+
+    &.flip {
+      grid-template-columns: 1.3fr 1fr;
+    }
+
+    > div > p {
+      margin: 12px 0 16px;
+      max-width: 46ch;
+    }
+  }
+
+  .before {
+    margin-top: 84px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px 56px;
+  }
+
+  .last-call {
+    margin-top: 84px;
+    background: var(--here);
+    color: var(--on-here);
+    border-radius: var(--r-big);
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+
+    p {
+      margin-top: 6px;
+    }
+
+    .topic-form {
+      flex: 1 1 380px;
+      max-width: 560px;
+    }
+
+    input {
+      border-color: var(--on-here);
+    }
+
+    .btn {
+      --back: var(--on-here);
+      border-color: var(--on-here);
+      color: var(--here);
+    }
+  }
+
+  @media (max-width: 860px) {
+    margin-top: -76px;
+
+    .split,
+    .split.flip {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .split,
+    .before,
+    .last-call {
+      margin-top: 52px;
+    }
+
+    .split.flip > :first-child {
+      order: 2;
+    }
+
+    .before {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .last-call {
+      padding: 28px 22px;
+
+      .topic-form {
+        flex-basis: 100%;
+      }
+    }
+  }
+}

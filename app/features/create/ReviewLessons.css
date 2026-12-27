@@ -1,0 +1,24 @@
+.review-lessons {
+  margin-bottom: 26px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 4px 6px 16px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border-color: transparent;
+    background: transparent;
+    padding-left: 6px;
+  }
+
+  @media (hover: hover) {
+    input:hover {
+      border-color: var(--edge);
+    }
+  }
+}

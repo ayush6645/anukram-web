@@ -1,0 +1,7 @@
+.cloudflare/
+.wrangler/
+.playwright/
+package-lock.json
+# Written by scripts
+app/services/demo/answers.json
+app/features/film/film.json

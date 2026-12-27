@@ -1,0 +1,112 @@
+.video-controls {
+  padding: 14px 24px 16px;
+
+  :focus-visible {
+    outline-color: var(--here);
+  }
+
+  .row {
+    margin-top: 10px;
+    gap: 8px;
+  }
+
+  button {
+    font: var(--w-press) var(--m) / 1 var(--font);
+    min-width: 48px;
+    height: 44px;
+    padding: 4px 10px 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 22px;
+    background: none;
+    color: var(--on-sign);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--sign-rule);
+    }
+  }
+
+  .play {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    padding: 0;
+    background: var(--here);
+    color: var(--on-here);
+
+    &:hover {
+      background: color-mix(in srgb, var(--here) 84%, #fff);
+    }
+  }
+
+  output {
+    margin: 3px auto 0 10px;
+    color: var(--sign-soft);
+  }
+
+  select {
+    min-height: 44px;
+    padding: 8px 10px 5px;
+    margin-left: 6px;
+  }
+
+  /* The video as a line, with a stop for each note */
+  .line {
+    position: relative;
+    height: 24px;
+
+    > span {
+      position: absolute;
+      inset: 0 12px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    i {
+      position: absolute;
+      top: 5px;
+      width: 14px;
+      height: 14px;
+      margin-left: -7px;
+      border-radius: 50%;
+      background: var(--sign);
+      border: 3px solid var(--on-sign);
+    }
+
+    input {
+      appearance: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 24px;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: linear-gradient(90deg, var(--here) var(--at), var(--sign-rule) var(--at)) center / 100% 8px no-repeat;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    input::-webkit-slider-thumb {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--here);
+      border: 5px solid var(--on-sign);
+      position: relative;
+      z-index: 2;
+    }
+
+    input::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--here);
+      border: 5px solid var(--on-sign);
+    }
+  }
+}

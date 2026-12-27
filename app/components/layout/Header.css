@@ -1,0 +1,70 @@
+.header {
+  background: var(--sign);
+  color: var(--on-sign);
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 12px 32px;
+
+  > a:first-child {
+    padding-top: 4px; /* the logo looks centred only like this */
+  }
+
+  nav {
+    display: flex;
+    gap: 26px;
+    margin-left: auto;
+  }
+
+  nav a {
+    font-weight: var(--w-press);
+    color: var(--sign-soft);
+    text-decoration: none;
+    padding: 9px 0 6px;
+    border-bottom: 3px solid transparent;
+
+    &:hover {
+      color: var(--on-sign);
+    }
+
+    &[aria-current] {
+      color: var(--on-sign);
+      border-color: var(--here);
+    }
+  }
+
+  :focus-visible {
+    outline-color: var(--here);
+  }
+
+  @media (max-width: 860px) {
+    padding: 9px 18px;
+    border-radius: 0 0 22px 22px;
+
+    > a:first-child {
+      margin-right: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    nav a {
+      transition: 0.15s ease-out;
+    }
+  }
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 20;
+  background: var(--here);
+  color: var(--on-here);
+  padding: 14px 18px 11px;
+  border-radius: 12px;
+  font-weight: var(--w-press);
+
+  &:focus {
+    top: 12px;
+  }
+}

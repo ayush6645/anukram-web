@@ -1,0 +1,38 @@
+.dialog {
+  margin: auto;
+  border: 0;
+  border-radius: var(--r-big);
+  background: var(--sheet);
+  color: var(--ink);
+  padding: 28px;
+  width: min(460px, calc(100vw - 32px));
+  box-shadow: 0 30px 60px -20px #000a;
+
+  &::backdrop {
+    background: #000a;
+  }
+
+  p {
+    margin: 10px 0 18px;
+  }
+
+  form {
+    margin-top: 16px;
+  }
+
+  @media (max-width: 860px) {
+    margin: auto auto calc(14px + env(safe-area-inset-bottom));
+    width: calc(100vw - 24px);
+    max-width: 460px;
+    border-radius: 26px;
+    padding: 24px 22px;
+
+    .btn {
+      flex: 1 1 auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 0.26s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+}

@@ -1,0 +1,57 @@
+.page-loading .sheet {
+  margin-bottom: 18px;
+}
+
+.grey-line {
+  display: block;
+  height: 18px;
+  margin: 10px 0;
+  border-radius: 10px;
+  background: var(--rule);
+}
+
+.top-line {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 5px;
+  z-index: 9;
+  background: var(--here);
+  transform-origin: left;
+  scale: 0.35 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grey-line {
+    background: linear-gradient(
+        100deg,
+        var(--rule) 40%,
+        color-mix(in srgb, var(--rule) 55%, var(--sheet)) 50%,
+        var(--rule) 60%
+      )
+      0 0 / 300% 100%;
+    animation: sweep 1.6s linear infinite;
+  }
+
+  .top-line {
+    animation: arrive 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  }
+}
+
+@keyframes sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    scale: 0 1;
+  }
+  80%,
+  to {
+    scale: 1 1;
+  }
+}

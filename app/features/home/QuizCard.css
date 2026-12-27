@@ -1,0 +1,9 @@
+.quiz-card {
+  background: var(--t2);
+  border-radius: var(--r-big);
+  padding: 24px 26px;
+
+  p {
+    margin: 6px 0 16px;
+  }
+}

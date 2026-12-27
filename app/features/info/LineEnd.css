@@ -1,0 +1,27 @@
+.line-end {
+  max-width: 1000px;
+  padding-top: 6vh;
+
+  svg {
+    width: 100%;
+    stroke-width: 22;
+    stroke-linecap: round;
+  }
+
+  circle {
+    fill: var(--sheet);
+    stroke: var(--l1);
+    stroke-width: 8;
+  }
+
+  .end {
+    fill: var(--here);
+    stroke: var(--ink);
+    stroke-width: 12;
+  }
+
+  p {
+    font-size: var(--lg);
+    margin: 10px 0 22px;
+  }
+}

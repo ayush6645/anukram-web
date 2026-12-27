@@ -1,0 +1,48 @@
+.demo-guide {
+  background: var(--here);
+  color: var(--on-here);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 32px;
+  padding: 12px 32px 10px;
+
+  p {
+    max-width: 70ch;
+  }
+
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 8px 16px;
+    flex: none;
+    max-width: 100%;
+  }
+
+  .btn {
+    --back: var(--on-here);
+    border-color: var(--on-here);
+    color: var(--here);
+    min-height: 44px;
+    padding: 12px 18px 9px;
+  }
+
+  :focus-visible {
+    outline-color: var(--on-here);
+  }
+
+  @media (max-width: 1000px) {
+    flex-direction: column;
+    align-items: start;
+
+    > div {
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 860px) {
+    margin: 12px 12px 0;
+    border-radius: var(--r-big);
+    padding: 16px 18px 14px;
+  }
+}

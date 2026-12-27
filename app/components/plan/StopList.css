@@ -1,0 +1,81 @@
+.stop-list {
+  list-style: none;
+  padding: 0;
+
+  a {
+    display: grid;
+    grid-template-columns: 26px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 0 9px;
+    text-decoration: none;
+    position: relative;
+    line-height: 1.3;
+
+    &:hover b {
+      text-decoration: underline;
+    }
+
+    /* The line from stop to stop */
+    &::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      background: var(--line);
+    }
+  }
+
+  li:first-child a::before {
+    top: 50%;
+  }
+
+  li:last-child a::before {
+    bottom: 50%;
+  }
+
+  b {
+    font-weight: var(--w-read);
+  }
+
+  span {
+    color: var(--soft);
+    font-size: var(--s);
+  }
+
+  i {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--sheet);
+    border: 6px solid var(--line);
+    position: relative;
+  }
+
+  .done i {
+    background: var(--line);
+  }
+
+  .here i {
+    background: var(--here);
+    border-color: var(--ink);
+  }
+
+  .here b {
+    font-weight: var(--w-title);
+  }
+
+  @media (hover: hover) {
+    a:hover i {
+      scale: 1.18;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    i {
+      transition: 0.16s ease-out;
+    }
+  }
+}

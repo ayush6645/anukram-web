@@ -1,0 +1,68 @@
+.plan-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 24px;
+  align-items: center;
+  margin-bottom: 18px;
+
+  h2 a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .track {
+    display: flex;
+    grid-column: 1 / -1;
+    margin: 14px 0 4px;
+    gap: 4px;
+
+    i {
+      flex-basis: 0;
+      height: 14px;
+      background: color-mix(in srgb, var(--line) 26%, var(--sheet));
+      overflow: hidden;
+
+      &:first-child {
+        border-radius: 7px 0 0 7px;
+      }
+
+      &:last-child {
+        border-radius: 0 7px 7px 0;
+      }
+    }
+
+    b {
+      display: block;
+      height: 100%;
+      background: var(--line);
+    }
+  }
+
+  .found {
+    grid-column: 1 / -1;
+    list-style: none;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--rule);
+    margin-top: 8px;
+
+    li {
+      padding: 7px 0 4px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    > .row {
+      order: 3;
+      justify-content: space-between;
+    }
+
+    .btn {
+      flex: 1;
+    }
+  }
+}

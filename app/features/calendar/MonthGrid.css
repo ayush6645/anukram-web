@@ -1,0 +1,115 @@
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+
+  > * {
+    border-radius: 10px;
+    padding: 10px 12px;
+    min-height: 106px;
+    line-height: 1.3;
+  }
+
+  .day-name {
+    min-height: 0;
+    font-weight: var(--w-press);
+    padding: 4px 12px 0;
+  }
+
+  .no-lesson {
+    color: var(--soft);
+  }
+
+  a {
+    background: var(--tint);
+    text-decoration: none;
+    position: relative;
+
+    &:hover {
+      outline: 3px solid var(--line);
+    }
+  }
+
+  .today {
+    background: var(--here);
+    color: var(--on-here);
+    font-weight: var(--w-press);
+  }
+
+  strong {
+    display: block;
+    font-size: var(--xl);
+    font-weight: var(--w-title);
+    line-height: 1.2;
+    margin-bottom: 3px;
+    white-space: nowrap;
+  }
+
+  em {
+    font-style: normal;
+    font-size: var(--s);
+    display: block;
+  }
+
+  .icon {
+    position: absolute;
+    right: 10px;
+    top: 12px;
+    color: var(--line);
+  }
+
+  @media (max-width: 860px) {
+    gap: 3px;
+
+    > * {
+      min-height: 52px;
+      padding: 11px 0 0;
+      text-align: center;
+    }
+
+    .day-name {
+      padding: 0;
+      font-size: var(--s);
+    }
+
+    strong {
+      font-size: var(--m);
+    }
+
+    .first {
+      font-size: var(--xs);
+      line-height: 22px;
+    }
+
+    .done strong {
+      opacity: 0.75;
+    }
+
+    em,
+    .icon {
+      display: none;
+    }
+  }
+}
+
+/* Which colour is which module */
+.module-colours {
+  display: flex;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  i {
+    width: 26px;
+    height: 9px;
+    border-radius: 5px;
+    background: var(--line);
+    margin-top: -3px;
+  }
+}

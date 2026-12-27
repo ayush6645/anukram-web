@@ -1,0 +1,52 @@
+.toasts {
+  position: fixed;
+  left: 50%;
+  translate: -50% 0;
+  bottom: 26px;
+  z-index: 8;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--ink);
+    color: var(--ground);
+    border-radius: 16px;
+    padding: 14px 20px 11px;
+    box-shadow: 0 14px 30px -12px #0008;
+    font-weight: var(--w-press);
+  }
+
+  .icon {
+    width: 21px;
+    height: 21px;
+    margin-top: -3px;
+    stroke-width: 2.8;
+  }
+
+  button {
+    font: var(--w-press) var(--m) / 1 var(--font);
+    background: none;
+    border: 0;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    padding: 8px 0 5px;
+  }
+
+  @media (max-width: 860px) {
+    /* Above the menu */
+    .app ~ & {
+      bottom: calc(100px + env(safe-area-inset-bottom));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    > div {
+      animation: rise 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+  }
+}

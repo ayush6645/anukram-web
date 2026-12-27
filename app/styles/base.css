@@ -1,0 +1,41 @@
+/* What every page starts from. */
+:root {
+  --r: 12px;
+  --r-big: 20px;
+  --shadow: 0 10px 24px -14px var(--shade);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--ground);
+}
+
+body {
+  font: var(--w-read) var(--m) / var(--lh-text) var(--font);
+  background: var(--ground);
+  color: var(--ink);
+  scrollbar-color: var(--edge) var(--ground);
+  accent-color: var(--primary);
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--here);
+  color: var(--on-here);
+}
+
+:focus-visible {
+  outline: 3px solid var(--l2);
+  outline-offset: 3px;
+}
+
+/* Small messages and dialogs come in from below */
+@keyframes rise {
+  from {
+    translate: 0 16px;
+  }
+}

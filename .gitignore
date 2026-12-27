@@ -1,7 +1,9 @@
-.env
+# Private values
+.env*
+!.env.example
 .dev.vars*
 node_modules/
-# Made by Cloudflare tools
+# Made by the tools
 .cloudflare/
 .wrangler/
-cloudflare/site/
+.playwright/

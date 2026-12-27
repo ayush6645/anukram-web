@@ -1,0 +1,90 @@
+.main-menu .icon {
+  display: none;
+}
+
+/* The round button that leads to Settings */
+.me {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--here);
+  color: var(--on-here);
+  font-weight: var(--w-title);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  padding-top: 3px;
+
+  &:hover,
+  &[aria-current] {
+    box-shadow:
+      0 0 0 3px var(--sign),
+      0 0 0 5px var(--here);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: 0.16s ease-out;
+  }
+}
+
+@media (max-width: 860px) {
+  .app {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
+
+    /* The page fades away behind the menu */
+    &::after {
+      content: "";
+      position: fixed;
+      inset: auto 0 0;
+      height: 112px;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(transparent, var(--ground) 72%);
+    }
+  }
+
+  .header .main-menu {
+    position: fixed;
+    inset: auto auto calc(14px + env(safe-area-inset-bottom)) 50%;
+    translate: -50% 0;
+    z-index: 5;
+    width: min(430px, calc(100% - 24px));
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    padding: 6px;
+    background: var(--sign);
+    border-radius: 30px;
+    box-shadow:
+      0 0 0 1px var(--sign-rule),
+      0 16px 30px -10px #0009;
+
+    a {
+      display: grid;
+      justify-items: center;
+      gap: 5px;
+      padding: 9px 0 6px;
+      border: 0;
+      border-radius: 24px;
+      font-size: var(--xs);
+      line-height: 1;
+
+      &:active {
+        scale: 0.94;
+      }
+
+      &[aria-current] {
+        background: var(--here);
+        color: var(--on-here);
+      }
+    }
+
+    .icon {
+      display: block;
+      width: 23px;
+      height: 23px;
+      stroke-width: 2;
+    }
+  }
+}

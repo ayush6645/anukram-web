@@ -1,0 +1,23 @@
+.lesson-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px 40px;
+  align-items: start;
+
+  .back {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 12px;
+    font-weight: var(--w-press);
+  }
+
+  p {
+    max-width: 64ch;
+    margin-top: 6px;
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

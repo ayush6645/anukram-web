@@ -1,0 +1,43 @@
+/* Fields, wherever they are. */
+select,
+input:not([type="radio"], [type="checkbox"]),
+textarea {
+  font: var(--w-read) var(--m) var(--font);
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1.5px solid var(--edge);
+  border-radius: var(--r);
+  padding: 12px 12px 9px;
+  min-height: 48px;
+  caret-color: var(--l1);
+}
+
+::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--bad) !important;
+  border-width: 2px !important;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 24px;
+  min-width: 0;
+}
+
+legend {
+  display: block;
+  font-weight: var(--w-press);
+  margin-bottom: 5px;
+  padding: 0;
+}
+
+@media (hover: hover) {
+  :is(select, input, textarea):not([type="radio"], [type="checkbox"], :disabled):hover {
+    border-color: var(--ink);
+  }
+}

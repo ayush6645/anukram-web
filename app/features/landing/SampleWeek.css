@@ -1,0 +1,32 @@
+.sample-week {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  border-radius: var(--r-big);
+  overflow: hidden;
+
+  > div {
+    padding: 16px 14px 18px;
+    min-height: 142px;
+    background: var(--t1);
+    line-height: 1.3;
+  }
+
+  strong {
+    display: block;
+    font-size: var(--xxl);
+    line-height: 1.1;
+    font-weight: var(--w-title);
+    margin: 2px 0 6px;
+  }
+
+  .here {
+    background: var(--here);
+    color: var(--on-here);
+    font-weight: var(--w-press);
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}

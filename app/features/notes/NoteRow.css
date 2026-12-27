@@ -1,0 +1,32 @@
+.note-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 12px;
+  padding: 14px 0 10px;
+  align-items: start;
+
+  a {
+    font-weight: var(--w-press);
+    color: var(--line);
+  }
+
+  > span {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  /* While it is changed, a note looks as before, with a frame around it */
+  textarea {
+    border: 0;
+    padding: 0;
+    min-height: 0;
+    background: none;
+    resize: none;
+    field-sizing: content;
+    line-height: inherit;
+  }
+
+  .text-btn {
+    padding: 3px 0 3px 10px;
+  }
+}

@@ -1,0 +1,16 @@
+.logo {
+  display: block;
+  height: 36px;
+  width: auto;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  circle {
+    fill: var(--here);
+    stroke-width: 6;
+  }
+}

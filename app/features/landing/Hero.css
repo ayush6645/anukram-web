@@ -1,0 +1,61 @@
+.hero {
+  margin-top: -1px;
+  background: var(--sign);
+  color: var(--on-sign);
+  padding: 52px 32px 150px;
+
+  > div {
+    max-width: 1216px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 28px 56px;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: var(--hero);
+    letter-spacing: var(--gap-big);
+    line-height: 1.02;
+  }
+
+  p {
+    font-size: var(--lg);
+    margin: 16px 0 18px;
+    color: var(--sign-soft);
+  }
+
+  .topic-form :is(input, .btn) {
+    height: 54px;
+  }
+
+  .topic-form input {
+    font-size: var(--lg);
+  }
+
+  .btn.plain {
+    margin-top: 14px;
+    height: 54px;
+    color: var(--on-sign);
+    border-color: var(--sign-soft);
+  }
+
+  :focus-visible {
+    outline-color: var(--here);
+  }
+
+  @media (max-width: 860px) {
+    padding: 30px 18px 100px;
+    border-radius: 0 0 26px 26px;
+
+    > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+  }
+}
+
+/* The header and the top of the front page are one dark sign */
+.header:has(+ main > .hero) {
+  border-radius: 0;
+}

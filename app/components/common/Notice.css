@@ -1,0 +1,25 @@
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  background: var(--t2);
+  border-radius: var(--r);
+  padding: 14px 18px 11px;
+  margin-bottom: 20px;
+
+  &.bad {
+    background: var(--t1);
+  }
+
+  > .icon {
+    width: 21px;
+    height: 21px;
+    margin-top: -3px;
+    stroke-width: 2.4;
+  }
+
+  > span {
+    flex: 1 1 200px;
+  }
+}

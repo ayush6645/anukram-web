@@ -1,0 +1,103 @@
+.today-panel {
+  --back: var(--l1);
+  background: var(--back);
+  color: var(--on-line);
+  border-radius: var(--r-big);
+  padding: 34px 36px 32px;
+  box-shadow: var(--shadow);
+
+  :root[data-mode="dark"] & {
+    --back: var(--l1-deep);
+    --on-line: #fff;
+  }
+
+  h1 {
+    font-size: var(--today);
+    letter-spacing: var(--gap-big);
+  }
+
+  p {
+    font-size: var(--lg);
+    max-width: 52ch;
+    margin: 10px 0 22px;
+  }
+
+  :focus-visible {
+    outline-color: var(--here);
+  }
+
+  /* The lessons of this module on a white line */
+  .stops {
+    display: flex;
+    margin-top: 38px;
+
+    a {
+      flex: 1;
+      text-decoration: none;
+      position: relative;
+      padding: 38px 10px 0 0;
+      font-size: var(--s);
+      line-height: var(--lh-tight);
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 9px;
+        height: 9px;
+        background: var(--on-line);
+      }
+
+      &:last-child::before {
+        width: 0;
+      }
+    }
+
+    i {
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: var(--back);
+      border: 6px solid var(--on-line);
+    }
+
+    .done i {
+      background: var(--on-line);
+    }
+
+    .here {
+      font-weight: var(--w-title);
+
+      i {
+        background: var(--here);
+        width: 33px;
+        height: 33px;
+        top: -3px;
+      }
+    }
+  }
+
+  @media (max-width: 860px) {
+    padding: 24px 20px;
+
+    p {
+      font-size: var(--m);
+    }
+
+    .row .btn {
+      width: 100%;
+    }
+
+    .stops {
+      display: none;
+    }
+  }
+}

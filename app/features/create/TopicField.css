@@ -1,0 +1,25 @@
+.topic-field {
+  input {
+    width: 100%;
+    font-size: var(--xl);
+    min-height: 62px;
+    padding: 16px 16px 12px;
+  }
+
+  p {
+    margin: 10px 0 28px;
+    display: flex;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+  }
+
+  span,
+  .text-btn {
+    padding: 6px 0;
+  }
+
+  .text-btn {
+    font-size: var(--m);
+    color: var(--ink);
+  }
+}

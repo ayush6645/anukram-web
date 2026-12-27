@@ -1,0 +1,49 @@
+.next-days {
+  h2 {
+    margin-bottom: 8px;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 50px 34px 1fr auto;
+    gap: 8px;
+    padding: 12px 0 8px;
+    text-decoration: none;
+
+    &:hover b {
+      text-decoration: underline;
+    }
+  }
+
+  b {
+    font-weight: var(--w-read);
+  }
+
+  .icon {
+    color: var(--l0);
+  }
+
+  .here {
+    background: var(--here);
+    color: var(--on-here);
+    margin: 0 -14px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border-color: transparent;
+
+    b {
+      font-weight: var(--w-title);
+    }
+  }
+
+  @media (hover: hover) {
+    li:not(.here):hover {
+      --hover: color-mix(in srgb, var(--ink) 6%, transparent);
+      background: var(--hover);
+      border-radius: 10px;
+      box-shadow:
+        -10px 0 0 var(--hover),
+        10px 0 0 var(--hover);
+    }
+  }
+}

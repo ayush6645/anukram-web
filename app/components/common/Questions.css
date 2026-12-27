@@ -1,0 +1,51 @@
+.questions {
+  details {
+    border-top: 1px solid var(--rule);
+  }
+
+  details:last-of-type {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 56px;
+    padding: 15px 4px 11px;
+    font-weight: var(--w-press);
+    font-size: var(--lg);
+    line-height: 1.3;
+    border-radius: 10px;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: color-mix(in srgb, var(--ink) 6%, transparent);
+    }
+
+    .icon {
+      transform: rotate(-90deg);
+    }
+  }
+
+  [open] summary .icon {
+    transform: rotate(90deg);
+  }
+
+  p {
+    padding: 0 4px 18px;
+    max-width: 66ch;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    summary .icon {
+      transition: transform 0.18s;
+    }
+  }
+}

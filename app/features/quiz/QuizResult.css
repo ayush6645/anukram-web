@@ -1,0 +1,21 @@
+.quiz-result {
+  > section {
+    background: var(--l0);
+    color: var(--on-line);
+    border-radius: var(--r-big);
+    padding: 30px 32px 26px;
+    margin-bottom: 24px;
+  }
+
+  li {
+    padding: 18px 0 14px;
+  }
+
+  li p {
+    margin-top: 6px;
+  }
+
+  .row {
+    margin-top: 20px;
+  }
+}

@@ -1,0 +1,20 @@
+.privacy {
+  max-width: 68ch;
+
+  h1 + p {
+    margin-top: 10px;
+  }
+
+  nav {
+    margin-top: 16px;
+    gap: 8px 20px;
+  }
+
+  h2 {
+    margin: 34px 0 8px;
+  }
+
+  p {
+    line-height: var(--lh-long);
+  }
+}

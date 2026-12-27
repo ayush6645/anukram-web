@@ -9,15 +9,19 @@ permissions:
   contents: read
 
 jobs:
-  pages:
+  website:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: node .github/check.mjs
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run test:browser
 
   secrets:
     runs-on: ubuntu-latest
@@ -28,5 +32,5 @@ jobs:
           fetch-depth: 0 # the whole history: a deleted key still counts
       - name: No private file and no key
         run: |
-          if git log --all --name-only --format= | grep -E '(^|/)\.env$'; then echo "A private .env file is in git"; exit 1; fi
+          if git log --all --name-only --format= | grep -E '(^|/)\.(env|dev\.vars)[^/]*$' | grep -v '\.env\.example$'; then echo "A private file is in git"; exit 1; fi
           if git log --all -p | grep -qE 'AIza[0-9A-Za-z_-]{35}|AQ\.[0-9A-Za-z_-]{30,}|gh[pousr]_[0-9A-Za-z]{36}|BEGIN [A-Z ]*PRIVATE KEY'; then echo "A key is in git"; exit 1; fi

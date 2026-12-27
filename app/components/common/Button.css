@@ -1,0 +1,123 @@
+.btn {
+  --back: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: var(--w-press) var(--m) / 1 var(--font);
+  background: var(--back);
+  color: var(--on-primary);
+  border: 2px solid var(--primary);
+  border-radius: var(--r);
+  padding: 15px 22px 12px;
+  min-height: 48px;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 0.16s,
+    border-color 0.16s,
+    transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1);
+
+  .icon {
+    margin-top: -4px;
+  }
+
+  &.plain {
+    --back: transparent;
+    color: var(--ink);
+    border-color: var(--edge);
+  }
+
+  &.bright {
+    --back: var(--here);
+    color: var(--on-here);
+    border-color: var(--here);
+  }
+
+  &.bad {
+    --back: transparent;
+    color: var(--bad);
+    border-color: var(--bad);
+  }
+
+  &.full {
+    width: 100%;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    background: var(--rule);
+    border-color: var(--rule);
+    color: var(--soft);
+    cursor: not-allowed;
+  }
+
+  /* Busy: a train runs on a short line */
+  &[aria-busy="true"] {
+    pointer-events: none;
+
+    > .icon {
+      display: none;
+    }
+
+    &::before {
+      content: "";
+      width: 30px;
+      height: 10px;
+      margin-top: -4px;
+      border-radius: 5px;
+      background:
+        radial-gradient(circle 5px at 5px 5px, currentColor 98%, transparent) no-repeat,
+        linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+    }
+  }
+}
+
+.text-btn {
+  font: var(--w-press) var(--s) var(--font);
+  background: none;
+  border: 0;
+  color: var(--soft);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  padding: 12px 6px;
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled, .plain, .bad) {
+    background: color-mix(in srgb, var(--back) 84%, #fff);
+    border-color: color-mix(in srgb, var(--back) 84%, #fff);
+  }
+
+  .btn.plain:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ink) 9%, transparent);
+    border-color: var(--ink);
+  }
+
+  .btn.bad:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--bad) 12%, transparent);
+  }
+
+  .text-btn:hover {
+    color: var(--ink);
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn[aria-busy="true"]::before {
+    animation: shuttle 1s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes shuttle {
+  to {
+    background-position:
+      20px 0,
+      center;
+  }
+}

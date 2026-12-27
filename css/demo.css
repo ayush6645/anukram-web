@@ -1,6 +1,0 @@
-/* The guide under the header while someone tries the demo. */
-.guide{background:var(--here);color:var(--on-here);display:flex;justify-content:space-between;align-items:center;gap:10px 32px;padding:12px 32px 10px}
-.guide p{max-width:70ch}.guide .more{display:flex;align-items:center;gap:8px 16px;flex:none;max-width:100%}
-.guide .btn{--back:var(--on-here);border-color:var(--on-here);color:var(--here);min-height:44px;padding:12px 18px 9px}.guide :focus-visible{outline-color:var(--on-here)}
-@media(max-width:1000px){.guide{flex-direction:column;align-items:start}.guide .more{flex-wrap:wrap}}
-@media(max-width:860px){.guide{margin:12px 12px 0;border-radius:var(--r-big);padding:16px 18px 14px}}

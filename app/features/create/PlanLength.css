@@ -1,0 +1,22 @@
+.plan-length {
+  background: var(--here);
+  color: var(--on-here);
+  border-radius: var(--r-big);
+  padding: 20px 22px 17px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+
+  p {
+    font-size: var(--lg);
+    flex: 1 1 300px;
+  }
+
+  .btn:not(:disabled) {
+    --back: var(--on-here);
+    border-color: var(--on-here);
+    color: var(--here);
+  }
+}

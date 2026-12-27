@@ -1,0 +1,12 @@
+.next-quiz {
+  background: var(--l2);
+  color: var(--on-line);
+  border-radius: var(--r-big);
+  padding: 28px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}

@@ -1,0 +1,67 @@
+.route-map {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  path {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 14;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  text {
+    font-family: var(--font);
+    font-weight: var(--w-title);
+    fill: var(--ink);
+  }
+
+  .module {
+    font-size: 20px;
+    fill: var(--line);
+  }
+
+  .you {
+    font-size: 16px;
+  }
+
+  .stop {
+    fill: var(--sheet);
+    stroke: var(--line);
+    stroke-width: 5;
+
+    &.done {
+      fill: var(--line);
+      stroke: var(--sheet);
+      stroke-width: 3;
+    }
+
+    &.here {
+      fill: var(--here);
+      stroke: var(--ink);
+      stroke-width: 6;
+    }
+
+    &:hover {
+      stroke-width: 9;
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      stroke: var(--l2);
+      stroke-width: 10;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: 0.15s ease-out;
+    }
+  }
+
+  @media (max-width: 860px) {
+    display: none;
+  }
+}

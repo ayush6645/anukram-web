@@ -1,0 +1,45 @@
+.video-choice {
+  margin-top: 34px;
+
+  .videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 12px;
+    margin-top: 14px;
+
+    button {
+      font: var(--w-read) var(--m) / 1.35 var(--font);
+      text-align: left;
+      color: var(--ink);
+      background: var(--sheet);
+      border: 2px solid var(--rule);
+      border-radius: var(--r);
+      padding: 14px 16px 11px;
+      cursor: pointer;
+
+      &:hover {
+        border-color: var(--ink);
+      }
+
+      &[aria-pressed="true"] {
+        border-color: var(--here);
+        box-shadow: inset 0 0 0 1px var(--here);
+      }
+    }
+
+    b {
+      display: block;
+    }
+
+    span {
+      display: block;
+      margin-top: 5px;
+      font-size: var(--s);
+      color: var(--soft);
+    }
+  }
+
+  .small {
+    margin-top: 12px;
+  }
+}

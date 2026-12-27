@@ -1,0 +1,44 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .question {
+    align-self: end;
+    background: var(--here);
+    color: var(--on-here);
+    border-radius: var(--r);
+    padding: 9px 13px 6px;
+    max-width: 88%;
+  }
+
+  .moment {
+    margin-top: 4px;
+  }
+
+  /* The loader on the dark sign */
+  .waiting {
+    --sheet: var(--sign);
+    --ink: var(--on-sign);
+  }
+
+  .ideas {
+    display: grid;
+    gap: 8px;
+  }
+
+  .ideas button {
+    font: var(--w-press) var(--m) / 1.3 var(--font);
+    text-align: left;
+    background: none;
+    color: var(--on-sign);
+    border: 1.5px solid var(--sign-rule);
+    border-radius: 12px;
+    padding: 12px 14px 9px;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--on-sign);
+    }
+  }
+}

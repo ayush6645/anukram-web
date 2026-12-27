@@ -1,0 +1,13 @@
+.note-list {
+  section {
+    margin-bottom: 34px;
+  }
+
+  .plate a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

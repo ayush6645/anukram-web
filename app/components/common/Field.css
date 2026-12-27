@@ -1,0 +1,33 @@
+.field {
+  display: block;
+  margin-bottom: 18px;
+
+  > span,
+  > label {
+    display: block;
+    font-weight: var(--w-press);
+    margin-bottom: 5px;
+  }
+
+  > :is(input, select, textarea) {
+    width: 100%;
+  }
+
+  small {
+    display: block;
+    font-size: var(--s);
+    color: var(--soft);
+    margin-top: 5px;
+  }
+
+  .error {
+    color: var(--bad);
+    font-weight: var(--w-press);
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      margin: 0 6px -2px 0;
+    }
+  }
+}

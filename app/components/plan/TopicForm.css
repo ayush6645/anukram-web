@@ -1,0 +1,18 @@
+.topic-form {
+  display: flex;
+  gap: 10px;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border-color: transparent;
+  }
+
+  @media (max-width: 860px) {
+    flex-direction: column;
+
+    input {
+      flex: none;
+    }
+  }
+}

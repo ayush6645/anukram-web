@@ -1,0 +1,54 @@
+.choices {
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  label {
+    cursor: pointer;
+    position: relative;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  span {
+    display: block;
+    border: 1.5px solid var(--edge);
+    border-radius: var(--r);
+    background: var(--sheet);
+    padding: 12px 16px 9px;
+    font-weight: var(--w-press);
+  }
+
+  :checked + span {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  :focus-visible + span {
+    outline: 3px solid var(--l2);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    label:hover span {
+      border-color: var(--ink);
+      background: var(--sunk);
+    }
+
+    label:hover :checked + span {
+      background: color-mix(in srgb, var(--primary) 84%, #fff);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    span {
+      transition: 0.16s ease-out;
+    }
+  }
+}

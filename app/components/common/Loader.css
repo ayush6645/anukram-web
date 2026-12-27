@@ -1,0 +1,60 @@
+.loader {
+  display: block;
+  width: 176px;
+  height: 30px;
+  overflow: visible;
+
+  path {
+    stroke: var(--l1);
+    stroke-width: 9;
+    stroke-linecap: round;
+  }
+
+  .stop {
+    fill: var(--sheet);
+    stroke: var(--l1);
+    stroke-width: 5;
+  }
+
+  .train {
+    fill: var(--here);
+    stroke: var(--ink);
+    stroke-width: 5;
+  }
+}
+
+.waiting {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loader .train {
+    animation: calls 3s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  }
+}
+
+@keyframes calls {
+  0%,
+  8% {
+    translate: 0;
+  }
+  25%,
+  33% {
+    translate: 50px;
+  }
+  50%,
+  58% {
+    translate: 100px;
+  }
+  78%,
+  92% {
+    translate: 150px;
+  }
+  100% {
+    translate: 150px;
+    opacity: 0;
+  }
+}

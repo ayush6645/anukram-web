@@ -1,0 +1,37 @@
+.lesson-summary {
+  margin-top: 40px;
+  border-top: 1px solid var(--rule);
+  padding-top: 28px;
+
+  h2 {
+    margin-bottom: 12px;
+  }
+
+  .btn {
+    margin-top: 14px;
+  }
+
+  .text {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 20px 60px;
+
+    p {
+      margin-bottom: 12px;
+      line-height: var(--lh-long);
+    }
+
+    li {
+      padding: 12px 0 9px;
+    }
+
+    .moment {
+      display: block;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 860px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

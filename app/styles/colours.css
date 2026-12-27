@@ -1,0 +1,77 @@
+/* All colours. No colour is written anywhere else. */
+:root {
+  --sign: #25272b; /* the header, the footer and other dark signs */
+  --on-sign: #fff;
+  --sign-soft: #d0d3d8;
+  --sign-rule: #53575e;
+  --here: #ff9440; /* where you are now */
+  --on-here: #1f1a16;
+  --ground: #e9ebee;
+  --sheet: #fff;
+  --sunk: #f4f5f6;
+  --ink: #1f2125;
+  --soft: #54585f;
+  --rule: #cccfd4;
+  --edge: #777c84;
+  --river: #d0dfeb;
+  --primary: var(--sign);
+  --on-primary: #fff;
+  --bad: #b3201d;
+  --ok: var(--l0);
+  --shade: #0f1c3022;
+
+  /* The four lines of the map, and a light tint of each */
+  --l0: #09705a;
+  --l1: #c12e1c;
+  --l2: #1f5fb3;
+  --l3: #7d459a;
+  --on-line: #fff;
+  --mix: 15%;
+  --t0: color-mix(in srgb, var(--l0) var(--mix), var(--sheet));
+  --t1: color-mix(in srgb, var(--l1) var(--mix), var(--sheet));
+  --t2: color-mix(in srgb, var(--l2) var(--mix), var(--sheet));
+  --t3: color-mix(in srgb, var(--l3) var(--mix), var(--sheet));
+}
+
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --sign: #0b0c0d;
+  --ground: #151618;
+  --sheet: #232529;
+  --sunk: #1c1e21;
+  --ink: #f0f1f3;
+  --soft: #b2b6bd;
+  --rule: #3d4147;
+  --edge: #878c95;
+  --river: #1f303d;
+  --primary: var(--here);
+  --on-primary: var(--on-here);
+  --bad: #ff8f88;
+  --shade: #0006;
+
+  --l0: #4cc79d;
+  --l1: #ff827c;
+  --l1-deep: #94231f;
+  --l2: #82b0ff;
+  --l3: #d79be9;
+  --on-line: #151618;
+  --mix: 22%;
+}
+
+/* The colour of one module */
+.line-0 {
+  --line: var(--l0);
+  --tint: var(--t0);
+}
+.line-1 {
+  --line: var(--l1);
+  --tint: var(--t1);
+}
+.line-2 {
+  --line: var(--l2);
+  --tint: var(--t2);
+}
+.line-3 {
+  --line: var(--l3);
+  --tint: var(--t3);
+}

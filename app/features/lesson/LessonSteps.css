@@ -1,0 +1,28 @@
+.lesson-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+
+  a {
+    text-decoration: none;
+    max-width: 48%;
+
+    &:hover b {
+      text-decoration: underline;
+    }
+  }
+
+  span {
+    display: block;
+    color: var(--soft);
+    font-size: var(--s);
+  }
+
+  .next {
+    text-align: right;
+    margin-left: auto;
+  }
+}

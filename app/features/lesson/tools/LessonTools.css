@@ -1,0 +1,75 @@
+.lesson-tools {
+  padding: 12px 24px 22px;
+  display: flex;
+  flex-direction: column;
+
+  :focus-visible {
+    outline-color: var(--here);
+  }
+
+  .tabs {
+    display: flex;
+    gap: 24px;
+    border-bottom: 1px solid var(--sign-rule);
+
+    button {
+      font: var(--w-press) var(--m) / 1 var(--font);
+      background: none;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      color: var(--sign-soft);
+      padding: 16px 0 10px;
+      cursor: pointer;
+    }
+
+    [aria-selected="true"] {
+      color: var(--on-sign);
+      border-color: var(--here);
+    }
+  }
+
+  .tool:not([hidden]) {
+    flex: 1;
+    padding-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .moment {
+    color: var(--here);
+  }
+
+  /* One field and its button, at the bottom */
+  form {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+  }
+
+  input,
+  textarea {
+    flex: 1;
+    min-width: 0;
+    border-color: transparent;
+  }
+
+  textarea {
+    resize: none;
+    field-sizing: content;
+    max-height: 130px;
+  }
+
+  /* A long list begins at its end, where the newest is */
+  .newest-last {
+    display: flex;
+    flex-direction: column-reverse;
+    max-height: 46vh;
+    overflow: auto;
+  }
+
+  @media (max-width: 860px) {
+    min-height: 300px;
+    padding: 6px 18px 20px;
+  }
+}

@@ -1,0 +1,19 @@
+.plan-on-its-way {
+  display: grid;
+  gap: 14px;
+  margin: 26px 0;
+
+  section {
+    display: grid;
+    gap: 8px;
+  }
+
+  .plate {
+    background: var(--rule);
+    color: var(--ink);
+  }
+
+  p {
+    padding: 0 16px;
+  }
+}

@@ -1,0 +1,104 @@
+/* Pieces that place things on a page. */
+.page {
+  max-width: 1280px;
+  margin: auto;
+  padding: 32px 32px 64px;
+
+  &.narrow {
+    max-width: 860px;
+  }
+}
+
+/* A new page moves the keyboard here, which needs no frame */
+main:focus {
+  outline: none;
+}
+
+.page-title {
+  margin-bottom: 24px;
+}
+
+/* What to do on this page, below its title */
+.page-intro {
+  margin: 8px 0 26px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sheet {
+  background: var(--sheet);
+  border-radius: var(--r-big);
+  padding: 26px 28px 28px;
+  box-shadow: var(--shadow);
+}
+
+/* The name of a module, on its line colour */
+.plate {
+  background: var(--line);
+  color: var(--on-line);
+  border-radius: var(--r);
+  padding: 11px 16px 7px;
+  font-size: var(--lg);
+  font-weight: var(--w-title);
+  line-height: 1.2;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+
+  > li {
+    border-top: 1px solid var(--rule);
+  }
+
+  > li:first-child {
+    border-top: 0;
+  }
+}
+
+.only-phone {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .page {
+    padding: 22px 18px 44px;
+  }
+
+  .head .btn {
+    width: 100%;
+  }
+
+  .sheet {
+    padding: 20px 18px 22px;
+  }
+
+  .only-wide {
+    display: none;
+  }
+
+  .only-phone {
+    display: block;
+  }
+}
+
+@media (hover: hover) {
+  main a:not(.btn):hover {
+    text-decoration-thickness: 2px;
+  }
+}

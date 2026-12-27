@@ -1,0 +1,33 @@
+.empty-state {
+  background: var(--sheet);
+  border-radius: var(--r-big);
+  box-shadow: var(--shadow);
+  padding: 38px 40px 40px;
+
+  > svg {
+    display: block;
+    width: 220px;
+    height: 40px;
+    margin-bottom: 20px;
+    stroke-width: 11;
+    stroke-linecap: round;
+  }
+
+  circle {
+    stroke-width: 5;
+  }
+
+  p {
+    font-size: var(--lg);
+    max-width: 52ch;
+    margin: 10px 0 22px;
+  }
+
+  @media (max-width: 860px) {
+    padding: 26px 22px 28px;
+
+    p {
+      font-size: var(--m);
+    }
+  }
+}

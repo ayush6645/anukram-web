@@ -1,0 +1,24 @@
+.big-sign {
+  background: var(--sign);
+  color: var(--on-sign);
+  border-radius: var(--r-big);
+  padding: 44px 40px;
+
+  p {
+    font-size: var(--lg);
+    margin: 12px 0 22px;
+    max-width: 48ch;
+  }
+
+  .topic-form {
+    max-width: 640px;
+  }
+
+  & + p {
+    margin-top: 22px;
+  }
+
+  @media (max-width: 860px) {
+    padding: 24px 20px;
+  }
+}

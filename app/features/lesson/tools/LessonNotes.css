@@ -1,0 +1,19 @@
+.lesson-note {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+
+  b {
+    color: var(--here);
+  }
+
+  .text-btn {
+    color: var(--sign-soft);
+    padding: 0 8px 0 0;
+
+    &:hover {
+      color: var(--on-sign);
+    }
+  }
+}

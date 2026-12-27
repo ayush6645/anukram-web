@@ -1,0 +1,14 @@
+.video-feedback {
+  margin-top: 18px;
+
+  input {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
+  [aria-pressed="true"] {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+  }
+}

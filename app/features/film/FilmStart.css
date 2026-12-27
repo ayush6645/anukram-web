@@ -1,0 +1,85 @@
+.film-start {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 4%;
+  background: linear-gradient(#0000 45%, #000a);
+  border: 0;
+  color: inherit;
+  font: var(--w-press) var(--m) / 1 var(--font);
+  cursor: pointer;
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--here);
+    color: var(--on-here);
+    border-radius: 99px;
+    padding: 8px 24px 8px 8px;
+    box-shadow: 0 14px 34px -10px #000;
+  }
+
+  i {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--on-here);
+    color: var(--here);
+    display: grid;
+    place-items: center;
+  }
+
+  .film-icon {
+    width: 22px;
+    height: 22px;
+    stroke: none;
+    translate: 1px 0;
+  }
+
+  b {
+    padding-top: 3px;
+  }
+
+  /* How long it is */
+  small {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    background: #000b;
+    border-radius: 8px;
+    padding: 7px 10px 4px;
+    font-size: var(--s);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    > span {
+      transition: scale 0.2s;
+    }
+
+    &:hover > span {
+      scale: 1.05;
+    }
+  }
+
+  @container (max-width: 560px) {
+    padding-bottom: 5%;
+
+    > span {
+      padding: 5px 18px 5px 5px;
+      gap: 10px;
+    }
+
+    i {
+      width: 34px;
+      height: 34px;
+    }
+
+    .film-icon {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}

@@ -1,0 +1,73 @@
+.question-form {
+  .track {
+    display: flex;
+    gap: 6px;
+    margin: 10px 0 26px;
+
+    i {
+      flex: 1;
+      height: 10px;
+      border-radius: 5px;
+      background: var(--rule);
+    }
+
+    .on {
+      background: var(--l1);
+    }
+  }
+
+  h1 {
+    font-size: var(--xl);
+    margin-bottom: 18px;
+  }
+
+  label {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    border: 2px solid var(--rule);
+    background: var(--sheet);
+    border-radius: var(--r);
+    padding: 17px 18px 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--edge);
+    }
+
+    &:has(:checked) {
+      border-color: var(--ink);
+      background: var(--sunk);
+    }
+
+    &.right {
+      border-color: var(--l0);
+      background: var(--t0);
+    }
+
+    &.wrong {
+      border-color: var(--l1);
+      background: var(--t1);
+    }
+  }
+
+  input {
+    width: 20px;
+    height: 20px;
+    margin: -3px 0 0;
+    flex: none;
+  }
+
+  em {
+    margin-left: auto;
+    font-style: normal;
+    font-weight: var(--w-press);
+    white-space: nowrap;
+  }
+
+  .why {
+    min-height: 62px;
+    margin: 16px 0;
+  }
+}
