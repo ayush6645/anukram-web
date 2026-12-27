@@ -29,10 +29,12 @@ test("the film plays in its place, and only the zoom button makes it big", async
   await expect.poll(isBig).toBe(false);
 });
 
-test("the beginning of the film is there before the click", async ({ page }) => {
+test("the film is ready before the click", async ({ page }) => {
   await page.goto("/");
-  const parts = () => page.locator("video").evaluate((el: HTMLVideoElement) => el.buffered.length);
-  await expect.poll(parts).toBeGreaterThan(0);
+  const video = page.locator("video");
+  const secondsLoaded = () =>
+    video.evaluate(({ buffered }: HTMLVideoElement) => (buffered.length ? buffered.end(0) : 0));
+  await expect.poll(secondsLoaded, { timeout: 15_000 }).toBeGreaterThan(10);
 });
 
 test("a film that is still on its way says so", async ({ page }) => {

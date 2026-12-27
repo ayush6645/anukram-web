@@ -9,6 +9,7 @@ import { lineAt } from "./filmWords";
 import { useFilm } from "./useFilm";
 import { useFullScreen } from "./useFullScreen";
 import { useIdle } from "./useIdle";
+import { usePageLoaded } from "./usePageLoaded";
 
 const PHONE = 600; // here the film is already as wide as the screen
 
@@ -27,6 +28,7 @@ export function Film({ label = "Play the video" }: Readonly<{ label?: string }>)
   const [hasWords, setWords] = useState(remembered.get("captions") !== "off");
   const { isIdle, wake } = useIdle();
   const { isFullScreen, toggleFullScreen } = useFullScreen(box, video);
+  const isPageLoaded = usePageLoaded();
   const words = hasWords && lineAt(film.time);
 
   function start() {
@@ -107,7 +109,7 @@ export function Film({ label = "Play the video" }: Readonly<{ label?: string }>)
             ref={video}
             src="/media/about.mp4"
             poster="/media/about-poster.jpg"
-            preload="metadata" // its beginning is there before the click
+            preload={isPageLoaded ? "auto" : "none"} // first the page, then the film, so that it starts at once
             playsInline
             onClick={controls.play}
             onPlay={() => {

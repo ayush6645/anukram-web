@@ -13,14 +13,15 @@ export function useFilm() {
     const element = video.current;
     if (!element) return;
     action(element);
-    const { currentTime, paused, ended, muted, volume } = element;
-    setFilm({
+    const { currentTime, paused, ended, muted, volume, readyState, HAVE_FUTURE_DATA } = element;
+    setFilm((before) => ({
       time: currentTime,
       isPaused: paused,
-      isWaiting: !paused && !ended && element.readyState < element.HAVE_FUTURE_DATA,
+      // It should play, but its data is missing or its time stands still.
+      isWaiting: !paused && !ended && (readyState < HAVE_FUTURE_DATA || currentTime === before.time),
       hasEnded: ended,
       loudness: muted ? 0 : volume
-    });
+    }));
   }
 
   const seek = (time: number) =>
