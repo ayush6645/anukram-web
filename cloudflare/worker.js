@@ -1,6 +1,9 @@
+import { passFor } from "./google.js";
+
 // Cloudflare sends our files by itself. This runs only for what it cannot do.
 const FILM = "/media/about.mp4";
 const PASSED_ON = ["Cookie", "Origin", "Content-Type"];
+const LARGEST = 1_000_000; // bytes; the biggest plan is far smaller
 const PASSED_BACK = ["Content-Type", "Set-Cookie"];
 
 export default {
@@ -17,14 +20,19 @@ export default {
 };
 
 /** Passes a request on to one of our services: /api/learning/plans becomes /plans of learning-service. */
-async function ask(request, { SERVICES, WEBSITE_KEY }) {
+async function ask(request, { SERVICES, WEBSITE_KEY, GOOGLE_KEY, SPEED }) {
+  const visitor = request.headers.get("CF-Connecting-IP"); // from Cloudflare, never from the visitor
+  if (!(await SPEED.limit({ key: visitor })).success) return refuse(429, "Too many requests. Try again in a minute.");
+  if (request.body && !(Number(request.headers.get("Content-Length") ?? NaN) <= LARGEST)) return refuse(413, "This is too big.");
+
   const { pathname, search } = new URL(request.url);
   const [, name, path] = /^\/api\/(\w+)(\/.*)$/.exec(pathname) ?? [];
-  if (!Object.hasOwn(SERVICES, name)) return Response.json({ detail: "This does not exist." }, { status: 404 });
+  if (!Object.hasOwn(SERVICES, name)) return refuse(404, "This does not exist.");
 
   const headers = copy(request.headers, PASSED_ON);
   headers.set("X-Website-Key", WEBSITE_KEY); // the services refuse everyone else
-  headers.set("X-Real-IP", request.headers.get("CF-Connecting-IP")); // from Cloudflare, never from the visitor
+  headers.set("X-Real-IP", visitor);
+  if (GOOGLE_KEY) headers.set("Authorization", `Bearer ${await passFor(SERVICES[name], GOOGLE_KEY)}`); // empty on a laptop
   const answer = await fetch(SERVICES[name] + path + search, { method: request.method, headers, body: request.body, redirect: "manual" });
 
   const back = copy(answer.headers, PASSED_BACK);
@@ -33,6 +41,7 @@ async function ask(request, { SERVICES, WEBSITE_KEY }) {
   return new Response(answer.body, { status: answer.status, headers: back });
 }
 
+const refuse = (status, detail) => Response.json({ detail }, { status });
 const copy = (headers, names) => new Headers(names.filter((name) => headers.has(name)).map((name) => [name, headers.get(name)]));
 
 /** Only the bytes that the player asked for. Safari plays no film without this. */

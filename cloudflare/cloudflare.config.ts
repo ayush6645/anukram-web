@@ -14,6 +14,8 @@ export default defineConfig(({ mode }) => ({
       ASSETS: bindings.assets(), // the files of the website
       SERVICES: bindings.json(mode === "here" ? HERE : ONLINE),
       WEBSITE_KEY: bindings.secret(),
+      GOOGLE_KEY: bindings.secret(), // of the Google account "website", which may only call our services
+      SPEED: bindings.rateLimit({ namespace: "1", simple: { limit: 120, period: 60 } }), // for each visitor, about
       FILM_SIZE: bindings.json(statSync("../media/about.mp4").size),
     },
     assets: {
